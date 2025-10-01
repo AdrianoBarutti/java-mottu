@@ -1,0 +1,7 @@
+package com.mottu.app.exceptions;
+
+public class ResourceClientHasActiveRentalsException extends Exception {
+    public ResourceClientHasActiveRentalsException(String message) {
+        super(message);
+    }
+}

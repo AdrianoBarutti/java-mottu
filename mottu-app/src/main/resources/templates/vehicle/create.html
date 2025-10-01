@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Criar Veículo</title>
+</head>
+<body>
+<h1>Criar Veículo</h1>
+<form th:action="@{/vehicle}" th:object="${vehicleRequest}" method="post">
+    <label>Nome:</label>
+    <input type="text" th:field="*{name}" required/><br/>
+
+    <label>Fabricante:</label>
+    <select th:field="*{manufacturer}">
+        <option th:each="m : ${manufacturers}" th:value="${m}" th:text="${m}"></option>
+    </select><br/>
+
+    <label>Versão:</label>
+    <input type="text" th:field="*{version}" required/><br/>
+
+    <label>Categoria:</label>
+    <input type="text" th:field="*{categoryName}" required/><br/>
+
+    <label>URL Fipe:</label>
+    <input type="text" th:field="*{urlFipe}"/><br/>
+
+    <label>Placa:</label>
+    <input type="text" th:field="*{plate}" required/><br/>
+
+    <label>Cor:</label>
+    <select th:field="*{color}">
+        <option th:each="c : ${colors}" th:value="${c}" th:text="${c}"></option>
+    </select><br/>
+
+    <label>Transmissão:</label>
+    <select th:field="*{transmission}">
+        <option th:each="t : ${transmissions}" th:value="${t}" th:text="${t}"></option>
+    </select><br/>
+
+    <label>Km Atual:</label>
+    <input type="text" th:field="*{currentKm}" required/><br/>
+
+    <label>Capacidade de Passageiros:</label>
+    <input type="text" th:field="*{passangerCapacity}" required/><br/>
+
+    <label>Capacidade do Porta-malas:</label>
+    <input type="text" th:field="*{trunkCapacity}" required/><br/>
+
+    <label>Acessórios:</label>
+    <select th:field="*{accessories}" multiple>
+        <option th:each="a : ${accessoriesList}" th:value="${a}" th:text="${a}"></option>
+    </select><br/>
+
+    <label>Diária:</label>
+    <input type="number" th:field="*{dailyRate}" step="0.01" required/><br/>
+
+    <button type="submit">Salvar</button>
+</form>
+<a th:href="@{'/vehicle/list/'}">Voltar</a>
+</body>
+</html>

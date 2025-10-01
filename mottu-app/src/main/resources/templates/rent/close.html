@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Fechar Aluguel</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-5">
+<h1 class="mb-4">Fechar Aluguel</h1>
+<form th:action="@{/rent/{id}/close(id=${rentId})}" th:object="${rentalRequestClose}" method="post" class="mb-3">
+    <div class="mb-3">
+        <label class="form-label">KM Final:</label>
+        <input type="number" th:field="*{kmFinal}" class="form-control" required/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Data de Finalização:</label>
+        <input type="date" th:field="*{finishedDate}" class="form-control" required/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Restrições:</label>
+        <input type="text" th:field="*{restrictions}" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Acidente:</label>
+        <input type="text" th:field="*{accident}" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-primary">Fechar</button>
+    <a th:href="@{/rent}" class="btn btn-secondary ms-2">Voltar</a>
+</form>
+</body>
+</html>

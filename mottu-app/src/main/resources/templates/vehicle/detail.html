@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Detalhes do Veículo</title>
+</head>
+<body>
+<h1>Detalhes do Veículo</h1>
+<p><strong>ID:</strong> <span th:text="${vehicle.id}"></span></p>
+<p><strong>Nome:</strong> <span th:text="${vehicle.name}"></span></p>
+<p><strong>Fabricante:</strong> <span th:text="${vehicle.manufacturer}"></span></p>
+<p><strong>Versão:</strong> <span th:text="${vehicle.version}"></span></p>
+<p><strong>Categoria:</strong> <span th:text="${vehicle.categoryName}"></span></p>
+<p><strong>URL Fipe:</strong> <span th:text="${vehicle.urlFipe}"></span></p>
+<p><strong>Placa:</strong> <span th:text="${vehicle.plate}"></span></p>
+<p><strong>Cor:</strong> <span th:text="${vehicle.color}"></span></p>
+<p><strong>Transmissão:</strong> <span th:text="${vehicle.transmission}"></span></p>
+<p><strong>Km Atual:</strong> <span th:text="${vehicle.currentKm}"></span></p>
+<p><strong>Capacidade de Passageiros:</strong> <span th:text="${vehicle.passangerCapacity}"></span></p>
+<p><strong>Capacidade do Porta-malas:</strong> <span th:text="${vehicle.trunkCapacity}"></span></p>
+<p><strong>Acessórios:</strong>
+    <span th:each="a : ${vehicle.accessories}" th:text="${a} + ' '"></span>
+</p>
+<p><strong>Diária:</strong> <span th:text="${vehicle.dailyRate}"></span></p>
+<a th:href="@{'/vehicle/edit/' + ${vehicle.id}}">Editar</a>
+<a th:href="@{'/vehicle/list/'}">Voltar</a>
+</body>
+</html>

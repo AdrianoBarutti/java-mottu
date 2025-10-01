@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Lista de Veículos</title>
+</head>
+<body>
+    <h1>Veículos</h1>
+    <a href="/vehicle/create">Novo Veículo</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Placa</th>
+                <th>Categoria</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="vehicle : ${vehicles}">
+                <td th:text="${vehicle.id}"></td>
+                <td th:text="${vehicle.plate}"></td>
+                <td th:text="${vehicle.categoryName}"></td>
+                <td>
+                    <a th:href="@{'/vehicle/' + ${vehicle.id}}">Detalhes</a>
+                    <a th:href="@{'/vehicle/edit/' + ${vehicle.id}}">Editar</a>
+                    <a th:href="@{'/vehicle/delete/' + ${vehicle.id}}"
+                       onclick="return confirm('Confirma exclusão?')">Excluir</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
